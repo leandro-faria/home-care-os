@@ -15,7 +15,9 @@ A nursing professional can find patient-specific, reviewed material without havi
 
 ## Current checkpoint
 
-The [two flows](architecture/02-container-diagram.md) and [offline walkthrough](architecture/two-flows.html) describe the design. The first implementation exercise is a pair of read-only tools for finding current approved sections and counting confirmed incidents. Use fictional inputs. Keep the user and patient scope on the server.
+The [two flows](architecture/02-container-diagram.md) and [offline walkthrough](architecture/two-flows.html) describe the design. The [read-only tools](architecture/03-read-only-tools.md) run locally against an in-memory SQLite fixture. Model calls and session identity are simulated. PostgreSQL, authentication, the web app and a live provider are still future work. Start with the [reproduction commands](../README.md#run-the-read-only-tools).
+
+**Suggested next exercise.** Use the same fictional records for three paths. A known section opens directly, a search request uses keywords, and a count request uses a category and time window. Design a test for an ambiguous question before connecting a real model. Discuss how the application obtains the authorized patient scope before adding an HTTP endpoint.
 
 ## Still open
 

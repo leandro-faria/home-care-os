@@ -158,7 +158,9 @@ Today application code owns the sequence. A model choosing one of several respon
 
 **Optional later experiment.** A read-only authoring assistant could inspect a draft, choose whether to retrieve an earlier revision or open the source image, and report unresolved discrepancies with references. Compare it against a fixed workflow on missed discrepancies, unsupported findings, cost and time. Keep publication human-controlled. Consider multiple agents only if specialized contexts or independent work improve the measured result.
 
-### First tool-calling experiment · Proposal
+### First tool-calling experiment · Local exercise
+
+[Run the two read-only tools](03-read-only-tools.md). The Python exercise uses a temporary SQLite fixture and simulated model messages. The sequence below describes the target integration.
 
 [Step through the offline simulation](two-flows.html#tool-calling). The user asks how many BiPAP alarm records exist in the last seven days. The answer depends on live records. The tool returns a count without exposing individual conversations.
 

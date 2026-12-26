@@ -12,3 +12,15 @@ Help home nursing teams find the current approved guidance for their assigned pa
 4. Follow [AGENTS.md](AGENTS.md) when contributing with an assistant.
 
 Keep all examples fictional. Private source files, identifying details, transcripts, credentials and clinical directives belong outside this repository.
+
+## Run the read-only tools
+
+With [uv](https://docs.astral.sh/uv/) installed, run these commands from the repository root. The first run downloads Python and locked dependencies as needed.
+
+```sh
+uv --directory api run --locked python -m homecare.demo
+uv --directory api run --locked pytest -q
+uv --directory api run --locked ruff check .
+```
+
+The demo prints two simulated model calls and their actual local SQL results. No credentials, network calls to a model, Docker or persistent database are needed. [Trace the code and decisions](docs/architecture/03-read-only-tools.md).
