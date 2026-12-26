@@ -1,0 +1,4 @@
+interface:
+  display_name: "Home Care OS Architect"
+  short_description: "Resume Home Care OS planning and mentor architecture decisions"
+  default_prompt: "Use $homecare-architect to resume Home Care OS and explain the next step before making changes."

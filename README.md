@@ -6,12 +6,21 @@ Help home nursing teams find the current approved guidance for their assigned pa
 
 ## Start here
 
+Specs and tickets live in [GitHub Issues](https://github.com/leandro-faria/home-care-os/issues). Open [Spec 001 — LLM-powered read-only tool calling](https://github.com/leandro-faria/home-care-os/issues/1) for the full requirements and six linked sub-issues. The [project board](https://github.com/users/leandro-faria/projects/2/views/2) requires access.
+
 1. Read the [pilot scope and handoff](docs/pilot.md) for decisions, open questions and the next task.
 2. Read the [system context](docs/architecture/01-system-context.md) and [container and sequence diagrams](docs/architecture/02-container-diagram.md). The diagrams describe a target design.
 3. Open [two-flows.html](docs/architecture/two-flows.html) in a browser from a local checkout to explore five offline scenarios. Select **Tool calling** for the incident example.
-4. Follow [AGENTS.md](AGENTS.md) when contributing with an assistant.
+4. Study [Lesson 1 · From a tool request to a SQL result](docs/lessons/01-tool-calling.md) for a file-by-file exercise.
+5. Open the repository root when working with a coding agent. [AGENTS.md](AGENTS.md) holds the shared workflow for Codex and Cursor. [CLAUDE.md](CLAUDE.md) imports it for Claude Code. In a fresh session, ask the agent to explain who controls Git and how to finish an implementation before it edits anything.
 
 Keep all examples fictional. Private source files, identifying details, transcripts, credentials and clinical directives belong outside this repository.
+
+## Resume an architecture session
+
+Open this checkout in a fresh conversation and ask `$homecare-architect Vamos continuar de onde paramos.` If your client does not list the skill, ask it to read [the same instructions](.agents/skills/homecare-architect/SKILL.md) directly. The first response should identify the working behavior, the next unblocked action and the decision that can wait.
+
+Use the [glossary](GLOSSARY.md) for domain vocabulary and the [decision index](docs/pilot.md#architecture-decisions) for rationale. The [pilot handoff](docs/pilot.md#current-checkpoint) records progress. Verify ticket state on GitHub before starting work.
 
 ## Run the read-only tools
 
