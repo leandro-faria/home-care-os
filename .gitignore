@@ -1,0 +1,31 @@
+# Local tools, dependencies and generated output
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+node_modules/
+.next/
+.DS_Store
+
+# Credentials, exports and patient material stay outside version control
+.env*
+!.env.example
+.aws/
+*.pem
+*.key
+private/
+uploads/
+exports/
+*.pdf
+*.sqlite*
+*.db
+*.log
+*.wav
+*.m4a
+*.mp3
+*.jpg
+*.jpeg
+*.png

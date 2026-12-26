@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Care OS · Two flows</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#193f3c;font:16px/1.5 system-ui,sans-serif}main{max-width:1090px;margin:auto;padding:32px 5vw 45px}header,nav,.route,.controls,.key{display:flex;align-items:center;gap:12px}header,.controls{justify-content:space-between}.label,header,aside{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}header{border-bottom:1px solid #aac0b6;padding-bottom:15px}header span:last-child{font-weight:400;color:#67604f}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.14}h1{font-size:clamp(32px,5vw,54px);margin:26px 0 12px}h2{font-size:clamp(26px,3vw,34px);margin:12px 0}p{margin:0 0 16px}nav{flex-wrap:wrap;padding:8px 0 26px;gap:6px}button{background:transparent;padding:10px 15px;min-height:42px;color:inherit;cursor:pointer;border:1px solid #9aafa7;border-radius:8px;font:inherit;font-weight:540;font-size:14px}button[aria-pressed=true],#next{background:#134a43;color:white;border-color:#134a43}button:hover{box-shadow:0 0 0 2px #729689}button:focus-visible{outline:3px solid #ba5927;outline-offset:3px}button:disabled{opacity:.4;cursor:default;box-shadow:none}.panel{display:grid;grid-template-columns:33% 1fr;background:#fffef9;border:1px solid #b3c5be;border-radius:16px;overflow:hidden}#steps{display:flex;flex-direction:column;gap:1px;padding:18px 12px;background:#e4ece4}#steps button{border:0;text-align:left;width:100%;font-size:14px;padding:8px;display:flex;align-items:center;gap:10px}#steps i{font:13px ui-monospace,monospace;color:#54736b}#steps [aria-current=step]{background:#fffef9;box-shadow:inset 3px 0 #aa4c28;border-radius:3px 7px 7px 3px}#steps [aria-current=step] i,aside{color:#96451f}article{padding:26px 30px;display:flex;flex-direction:column}#detail{flex:1}.route{margin:18px 0 22px;gap:0}.node{padding:13px 10px;border:1px solid #6e9990;background:#f2f7f1;border-radius:9px;font-size:14px;font-weight:650;min-width:30%;text-align:center}.external{border:1px dashed #b47134;background:#fff2d7;color:#7c431b}.line{flex:1;height:2px;background:#5a8c80;position:relative}.line:after{content:"";position:absolute;right:1px;top:-4px;width:8px;height:8px;border:solid #5a8c80;border-width:2px 2px 0 0;transform:rotate(45deg)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#122f2f;color:#daf2d8;font:14px/1.6 ui-monospace,monospace;padding:16px;border-radius:9px}aside{padding-top:6px}#why{font-size:15px;margin:6px 0 20px;color:#465750}.controls{padding-top:16px;border-top:1px solid #d1ddd6}.key{justify-content:space-between;font-size:13px;color:#546760;padding-top:16px;flex-wrap:wrap}.key a{color:#205c50}#count{font:13px ui-monospace,monospace}@media(max-width:740px){main{padding:18px 4vw}header{font-size:10px}nav{display:grid;grid-template-columns:1fr 1fr;padding-bottom:16px}nav button{font-size:13px;padding:6px 2px}.panel{display:flex;flex-direction:column}#steps{flex-direction:row;padding:8px;gap:3px;justify-content:space-between}#steps button{justify-content:center;padding:6px 2px}#steps button span{display:none}#steps [aria-current=step]{box-shadow:inset 0 -3px #aa4c28}article{padding:18px}.node{max-width:44%;font-size:13px}.key{display:block}.key a{display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Home Care OS &nbsp; / &nbsp; 02</span><span>Architecture study · Draft</span></header>
+<h1>Where does the model fit?</h1>
+<p>Follow a document from upload to publication or see how the chat requests a read-only tool. Choose a path.</p>
+<nav id="paths" aria-label="Choose a scenario"></nav>
+<div class="panel">
+<div id="steps" role="group" aria-label="Jump to a step"></div>
+<article>
+<div id="detail" aria-live="polite" aria-atomic="true">
+<div class="label" id="pathName"></div>
+<div class="route"><div class="node" id="from"></div><span aria-label="to" role="img" class="line"></span><div class="node" id="to"></div></div>
+<h2 id="title"></h2><p id="description"></p>
+<pre id="payload"></pre>
+<aside>Design check</aside><p id="why"></p>
+</div>
+<div class="controls"><button id="back">← Back</button><span id="count"></span><button id="next">Next →</button></div>
+</article>
+</div>
+<div class="key"><span>Offline simulation · Fictional data · Dashed border = external service</span><a href="02-container-diagram.md">Read the design notes ↗</a></div>
+</main>
+<script>
+const paths = {
+"Upload a protocol":[
+["Check access","Web app","FastAPI","The doctor uploads a source. The server checks identity, assignment and permission to add a draft.","source: guide.pdf\nrequested action: create draft","Creating a draft and approving it are separate permissions."],
+["Keep the original","FastAPI","Amazon S3","Keep the original PDF in a private bucket. The reviewer can compare it with the extracted draft.","object key: sources/file-07/v2.pdf","A vector cannot reconstruct a PDF, illustration or flowchart."],
+["Schedule extraction","FastAPI","PostgreSQL","Persist the draft and a job in one transaction. The browser can continue while the worker processes the document.","draft: d2 · job: extract-d2\nHTTP 202 after commit","The job contains a reference. It does not carry a copy of the file."],
+["Claim the job","Python worker","PostgreSQL","The worker claims the pending job for a limited time and finds the source reference.","job: extract-d2 · attempt: 1","A retry must not create a duplicate draft. Failed jobs remain visible."],
+["Recover a figure","Python worker","Amazon S3","Fetch the PDF. The page has text and vector shapes, but no embedded bitmap. Render the relevant region with its labels and store it as a separate candidate image.","page: 1 · embedded bitmaps: 0\nrendered region: figure-A.png","A diagram can be made of lines and curves. Extracting embedded images alone would miss it."],
+["Suggest a draft","Python worker","AI service","If authorized, send the relevant text and image together. Ask the model to propose a caption and link it to a step. Keep the source reference.","inputs: task + text + figure-A.png\noutput: suggested link to step 3 · draft","The model cannot publish. The reviewer checks the figure and the proposed link against the page."],
+["Publish a revision","Reviewer via API","PostgreSQL","Verify approval rights and the reviewed revision. Make the approved snapshot current and schedule indexing in the same transaction.","published: v2 · superseded: v1\njob: index-v2","The approved text is available even before semantic indexing finishes."],
+["Build the index","Python worker","PostgreSQL","Store the reviewed sections with their source and version. In the optional vector path, request embeddings for the reviewed text and store them alongside it.","section: v2-s3 · source: page 1\ntext: Figure A labels the connector.","A late indexing result for v1 cannot make it current. Try the Open question path next."]],
+"Open question":[
+["Read the question","Web app","FastAPI","A nurse asks a question in the chat. The app sends the session and the question to the application API.","Where can I find the illustration of the connector?","The client never chooses which documents it is authorized to read."],
+["Resolve access","FastAPI","PostgreSQL","Determine the care provider, assigned patient, user's role and version currently available to this session.","permitted version: v2 · current step: 3","If access fails, stop before sending any patient context to a provider."],
+["Optional embedding","FastAPI","Embedding service","For semantic search only, encode the minimized question using a model compatible with the indexed sections. Keyword search skips this call.","question → [0.12, −0.41, …]  (illustrative)","This model returns numbers. It does not answer the question."],
+["Find evidence","FastAPI","PostgreSQL","Search eligible sections using words, vector similarity or both. Return the source text and identifiers.","v2-s3 · page 1\nFigure A labels the connector.","A highly similar passage from another patient or an older version is ineligible."],
+["Construct the request","FastAPI","Language model","If interpretation is useful, send a bounded task with permitted text and a response format. A known selection can skip this call.","Task: choose a source or clarify.\nQuestion: Where is the connector illustration?\nSource v2-s3: Figure A labels the connector.\nAllowed: show_section, clarify, no_match","This example routes to an approved step. An explanation generated from retrieved evidence would be RAG."],
+["Check the result","Language model","FastAPI","Validate the structure and check the returned ID against the supplied evidence. Recheck permissions and the current version before display.",'{"action":"show_section","source_id":"v2-s3"}',"A plausible ID or valid JSON alone does not prove authorization."],
+["Show original content","FastAPI","Web app","Render the approved section and illustration from version 2. Preserve the current position for the next question.","show: Figure A · version: 2 · source: page 1","Opening a page does not record that a clinical action took place."]],
+"Tool calling":[
+["Ask about records","Web app","FastAPI","A nurse wants an exact count from the incident log. The server checks the session and patient assignment before offering a tool.","How many BiPAP alarms were recorded in the last seven days?","A protocol can describe an alarm. The count comes from records that can change after the protocol was published."],
+["Offer a function","FastAPI","Language model","Describe a read-only function in the model request. The Python implementation stays on the application server.","get_incident_summary(category, days)\ncategory: bipap_alarm | other_equipment_alarm\ndays: integer, 1 through 30","The model receives the question and the tool contract. Patient identity, permissions, SQL and database credentials stay server-side."],
+["Request a tool","Language model","FastAPI","In this fictional Bedrock Converse exchange, the model requests a function. No database query has run yet.",'{"stopReason":"tool_use","output":{"message":{"role":"assistant","content":[{"toolUse":{"toolUseId":"call_7","name":"get_incident_summary","input":{"category":"bipap_alarm","days":7}}}]}}}',"The application can reject a request. Only allow known functions, validate arguments and recheck the active patient and access."],
+["Count records","FastAPI","PostgreSQL","The Python function counts confirmed incident records for the authorized provider, patient, category and time window. This example uses a rolling seven-day window.","category = bipap_alarm\nwindow = last 168 hours\nmatching confirmed records = 2","The database counts records. Two records do not establish that only two physical alarms occurred."],
+["Return the result","FastAPI","Language model","Append the assistant's tool request to the conversation. Send a tool result with the matching ID and only the facts needed for this question.",'{"role":"user","content":[{"toolResult":{"toolUseId":"call_7","content":[{"json":{"count":2,"days":7,"category":"bipap_alarm"}}]}}]}',"An unavailable database is an error, never a count of zero. A successful query with no matches means zero matching records."],
+["Check the answer","Language model","FastAPI","The model proposes wording. Verify it against the result before showing it. If the UI only needs a count, render the database result directly and skip the second model call.","Two BiPAP alarm records were found in the last seven days.","Compare with an explicit filter button. It can call the same Python function directly, without a model."]],
+"Known step":[
+["Resume","Web app","FastAPI","The nurse taps Back after a side question. The session already has a protocol version and step ID.","session: s8 · version: v2 · step: 3","There is no natural-language ambiguity to resolve."],
+["Check version","FastAPI","PostgreSQL","Verify current access, the published version and permitted navigation. If the version changed, offer the current source instead of silently continuing.","requested: v2-s3 · active: v2","Do not let an old chat authorize a withdrawn step."],
+["Display the step","FastAPI","Web app","Return the reviewed text and authorized illustration directly.","Generation calls: 0\nEmbedding calls: 0","A deterministic read is enough. The Next button follows the same principle for permitted navigation."]],
+"AI unavailable":[
+["Keep help visible","Web app","User","The app and network are available but the model provider is down. The contact action remains accessible without waiting for chat.","Contact team · Open manual index","An AI outage and loss of internet connectivity are different failures."],
+["Use manual lookup","Web app","FastAPI","The user selects a protocol in the authorized manual index.","selection: connector guide","No embedding or generation call is required."],
+["Read the source","FastAPI","PostgreSQL","Check permissions and fetch the current published content directly. If unavailable, explicitly report that gap.","current: v2 · approved: yes","Never replace missing guidance with a guess or an expired copy."],
+["Keep the context","FastAPI","Web app","Show the approved text. Offer a simple summary assembled from the facts the professional confirmed.","Reported: equipment alert\nMessage: unknown · contact available","Nothing is sent or recorded as completed without an explicit action."]]
+};
+const el=id=>document.getElementById(id);
+let path=location.hash==='#tool-calling'?'Tool calling':Object.keys(paths)[0],index=0;
+function select(p,i){path=p;index=i;draw()}
+for(const name of Object.keys(paths)){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(name,0);el('paths').appendChild(b)
+}
+function draw(){
+ const list=paths[path], [title,from,to,description,payload,why]=list[index];
+ for(const b of el('paths').children)b.setAttribute('aria-pressed',b.textContent===path);
+ el('steps').replaceChildren();
+ list.forEach(([name],i)=>{
+  const b=document.createElement('button'),n=document.createElement('i'),t=document.createElement('span');
+  n.textContent=String(i+1).padStart(2,'0');t.textContent=name;b.append(n,t);b.setAttribute('aria-label',name);
+  if(i===index)b.setAttribute('aria-current','step');
+  b.onclick=()=>{select(path,i);el('steps').children[i].focus()};el('steps').appendChild(b);
+ });
+ for(const [id,value] of Object.entries({pathName:path,title,from,to,description,payload,why,count:(index+1)+' / '+list.length}))el(id).textContent=value;
+ for(const id of ['from','to'])el(id).classList.toggle('external',/^(AI service|Language model|Embedding service)$/.test(el(id).textContent));
+ el('back').disabled=index===0;el('next').textContent=index===list.length-1?'Restart ↻':'Next →';
+}
+el('next').onclick=()=>select(path,(index+1)%paths[path].length);
+el('back').onclick=()=>select(path,Math.max(0,index-1));
+draw();
+</script>
+</body>
+</html>
