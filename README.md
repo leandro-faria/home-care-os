@@ -33,3 +33,16 @@ uv --directory api run --locked ruff check .
 ```
 
 The demo prints two simulated model calls and their actual local SQL results. No credentials, network calls to a model, Docker or persistent database are needed. [Trace the code and decisions](docs/architecture/03-read-only-tools.md).
+
+### Ask an incident-count question offline
+
+Once the locked dependencies are installed, run these from the repository root:
+
+```sh
+uv --directory api run --locked --offline python -m homecare.ask_demo
+uv --directory api run --locked --offline python -m homecare.ask_demo 'Quantos alarmes do BiPAP foram registrados nos últimos nove dias?'
+uv --directory api run --locked --offline python -m homecare.ask_demo 'Na última semana, quantos registros confirmados de alarme do BiPAP tivemos?'
+uv --directory api run --locked --offline python -m homecare.ask_demo 'Quantos alarmes de outros equipamentos foram registrados no último dia?'
+```
+
+The first command uses the seven-day question and reports two confirmed reports. The next three report three, two and zero, respectively. Python checks the fictional nursing assignment, reads the same in-memory SQLite fixture and renders the verified period, category and count. The scripted model supports the listed questions. Each run uses the fixed fixture clock and needs no model credentials.
