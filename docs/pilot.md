@@ -27,7 +27,7 @@ A request for an illustration will need authorization for the patient, section a
 
 The [two flows](architecture/02-container-diagram.md) and [offline walkthrough](architecture/two-flows.html) describe the design. The [read-only tools](architecture/03-read-only-tools.md) run locally against an in-memory SQLite fixture. Model calls and session identity are simulated. PostgreSQL, authentication, the web app and a live provider are still future work. Start with the [reproduction commands](../README.md#run-the-read-only-tools).
 
-The demo starts with hand-written tool requests. The next learning goal is to follow one Portuguese question through the application to a verified answer. For a new session, use [Home Care OS Architect](../.agents/skills/homecare-architect/SKILL.md) and the [domain glossary](../GLOSSARY.md).
+The manual demo starts with hand-written tool requests. The [offline incident-count exercise](../README.md#ask-an-incident-count-question-offline) starts with a Portuguese question and uses a scripted model, the existing Python dispatcher and real SQLite reads. At the fixture clock it returns two confirmed BiPAP alarm reports in seven days and three in nine days. A successful lookup for other equipment over one day returns zero. A failed database read returns an unavailable outcome. The next exercise covers clarification and unsupported questions. For a new session, use [Home Care OS Architect](../.agents/skills/homecare-architect/SKILL.md) and the [domain glossary](../GLOSSARY.md).
 
 ## Architecture decisions
 
@@ -42,7 +42,7 @@ These records explain agreed design choices. Implementation progress is tracked 
 
 ## Agreed next steps
 
-1. [Spec 001 — LLM-powered read-only tool calling](https://github.com/leandro-faria/home-care-os/issues/1) has six approved sub-issues on the [Home Care OS board](https://github.com/users/leandro-faria/projects/2/views/2). Its first ticket is [#2, offline incident counts](https://github.com/leandro-faria/home-care-os/issues/2). Check the live state, comments and blockers using the [tracker guide](agents/issue-tracker.md). Vendor selection can wait until [#6, the live adapter](https://github.com/leandro-faria/home-care-os/issues/6).
+1. [Spec 001 — LLM-powered read-only tool calling](https://github.com/leandro-faria/home-care-os/issues/1) has six approved sub-issues on the [Home Care OS board](https://github.com/users/leandro-faria/projects/2/views/2). Review [#2, offline incident counts](https://github.com/leandro-faria/home-care-os/issues/2) before starting [#3, clarification and unsupported questions](https://github.com/leandro-faria/home-care-os/issues/3). Check the live state, comments and blockers using the [tracker guide](agents/issue-tracker.md). Vendor selection can wait until [#6, the live adapter](https://github.com/leandro-faria/home-care-os/issues/6).
 2. Prioritize AI engineering. Use an application-owned Python interface with one real provider adapter. Exercise the same question-to-outcome operation in offline tests with a scripted model and in an opt-in live evaluation. Both use the two existing read-only tools and fictional SQLite records. Test an ambiguous question before the first live run. Keep authorization and execution in Python.
 3. Then build the product backend. Decide how the application establishes authorized patient scope before exposing an HTTP endpoint.
 
